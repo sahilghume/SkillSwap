@@ -1,4 +1,4 @@
-package com.skillswap.enums;
+package com.skillswap.entities;
 
 public enum SessionStatus {
     SCHEDULED,

@@ -1,6 +1,5 @@
-package com.skillswap.entity;
+package com.skillswap.entities;
 
-import com.skillswap.enums.RequestStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

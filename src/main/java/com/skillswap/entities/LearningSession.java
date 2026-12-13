@@ -1,6 +1,5 @@
-package com.skillswap.entity;
+package com.skillswap.entities;
 
-import com.skillswap.enums.SessionStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;

@@ -1,4 +1,4 @@
-package com.skillswap.entity;
+package com.skillswap.entities;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Max;
