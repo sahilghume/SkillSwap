@@ -9,17 +9,19 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.skillswap.dto.UserProfileResponse;
 import com.skillswap.entities.User;
 import com.skillswap.services.UserService;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/users")
+@RequiredArgsConstructor
 public class UserController {
 	
-	@Autowired
-	private UserService userService;
+	private final UserService userService;
 	
 	@PostMapping("/register")
 	public String registerUser(@Valid @RequestBody User user) {
@@ -32,8 +34,8 @@ public class UserController {
 	}
 	
 	@GetMapping("/profile")
-	public String getProfile() {
-	    return "Welcome! You are authenticated using JWT.";
+	public UserProfileResponse getProfile() {
+	    return userService.getLoggedInUser();
 	}
 
 }
