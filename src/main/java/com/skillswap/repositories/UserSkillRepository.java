@@ -24,4 +24,6 @@ public interface UserSkillRepository extends JpaRepository<UserSkill, Long> {
             Skill skill,
             SkillType skillType
     );
+    
+    boolean existsBySkillId(Long skillId);
 }

@@ -3,23 +3,30 @@ package com.skillswap.services;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.springframework.beans.factory.annotation.Autowired;
+
+//import org.springframework.http.HttpStatus;
+//import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+//import org.springframework.web.server.ResponseStatusException;
 
+//import com.skillswap.dto.UserProfileResponse;
 import com.skillswap.entities.User;
 import com.skillswap.repositories.UserRepository;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class UserService {
 
-    @Autowired
-    private UserRepository userRepository;
-    @Autowired
-    private PasswordEncoder passwordEncoder;
     
-    @Autowired
-    private JwtService jwtService;
+    private final UserRepository userRepository;
+    
+    private final PasswordEncoder passwordEncoder;
+    
+    
+    private final JwtService jwtService;
     
     public String registerUser(User user) {
 
@@ -94,3 +101,6 @@ public class UserService {
     }
     
 }	
+    
+ 
+    

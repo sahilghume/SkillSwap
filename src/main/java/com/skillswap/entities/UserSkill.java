@@ -2,6 +2,9 @@ package com.skillswap.entities;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 @Entity
@@ -30,5 +33,8 @@ public class UserSkill {
     private SkillType skillType;
 
     @Column(name = "proficiency_level", nullable = false)
+    @NotNull(message = "Profeciency Level Can Not be Null")
+    @Min(value = 1, message = "Minimum proficiency level is 1")
+    @Max(value = 5, message = "Maximum proficiency level is 5")
     private Integer proficiencyLevel;
 }
