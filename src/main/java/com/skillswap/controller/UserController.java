@@ -15,23 +15,29 @@ import com.skillswap.entities.User;
 import com.skillswap.services.UserService;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/users")
+@RequiredArgsConstructor
 public class UserController {
 	
-	@Autowired
-	private UserService userService;
+	
+	private final UserService userService;
 	
 	@PostMapping("/register")
 	public String registerUser(@Valid @RequestBody User user) {
 		return userService.registerUser(user);
 	}
 	
+	
+	
 	@PostMapping("/login")
 	public Map<String, String> loginUser(@RequestBody User user) {
 		return userService.loginUser(user);
 	}
+	
+	
 	
 	@GetMapping("/profile")
 	public Map<String , Object> getProfile(Authentication authentication) {
@@ -41,12 +47,16 @@ public class UserController {
 	    return userService.getUserProfile(email);
 	}
 	
+	
+	
 	@PutMapping("/profile")
 	public String updateUserProfile(@RequestBody User updateUser,Authentication authentication) {
 		String email = authentication.getName();
 		
 		return userService.updateUserProfile(email, updateUser);
 	}
+	
+	
 	
 	@PostMapping("/logout")
 	public String logout() {
