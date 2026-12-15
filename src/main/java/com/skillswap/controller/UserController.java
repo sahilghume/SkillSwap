@@ -1,5 +1,6 @@
 package com.skillswap.controller;
 
+
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
 
 import com.skillswap.entities.User;
 import com.skillswap.services.UserService;
@@ -62,5 +64,6 @@ public class UserController {
 	public String logout() {
 		return "Logout successful";
 	}
+	
 
 }

@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.skillswap.dto.SkillMatchResponse;
 import com.skillswap.dto.UserSkillResponse;
 import com.skillswap.entities.SkillType;
 import com.skillswap.entities.UserSkill;
@@ -67,4 +68,14 @@ public class UserSkillController {
 
 	    return userSkillServices.removeUserSkill(email, userSkillId);
 	}
+	
+	@GetMapping("/matches")
+	public List<SkillMatchResponse> findMatches(
+	        Authentication authentication) {
+
+	    String email = authentication.getName();
+
+	    return userSkillServices.findMatches(email);
+	}
+
 }

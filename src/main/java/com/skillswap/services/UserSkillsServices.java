@@ -1,11 +1,13 @@
 package com.skillswap.services;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.skillswap.coustom.exception.ResourceNotFoundException;
+import com.skillswap.dto.SkillMatchResponse;
 import com.skillswap.dto.UserSkillResponse;
 import com.skillswap.entities.Skill;
 import com.skillswap.entities.SkillType;
@@ -149,6 +151,75 @@ public class UserSkillsServices {
 	    userSkillRepository.delete(userSkill);
 
 	    return "User skill removed successfully";
+	}
+	
+	@Transactional
+	public List<SkillMatchResponse> findMatches(String email) {
+
+	    //  Get logged-in user
+	    User currentUser = userRepository.findByEmail(email)
+	            .orElseThrow(() ->
+	                new ResourceNotFoundException("User not found"));
+
+	    //  Get logged-in user's TEACH and LEARN skills
+	    List<UserSkill> myTeachSkills =
+	            userSkillRepository.findByUserAndSkillType(
+	                    currentUser, SkillType.TEACH);
+
+	    List<UserSkill> myLearnSkills =
+	            userSkillRepository.findByUserAndSkillType(
+	                    currentUser, SkillType.LEARN);
+
+	    List<SkillMatchResponse> matches = new ArrayList<>();
+
+	    // Find users who can teach what I want to learn
+	    for (UserSkill learnSkill : myLearnSkills) {
+
+	        Skill skillToLearn = learnSkill.getSkill();
+
+	        List<UserSkill> teachers =
+	                userSkillRepository.findBySkillAndSkillType(
+	                        skillToLearn, SkillType.TEACH);
+
+	        //  Check each potential teacher
+	        for (UserSkill teacher : teachers) {
+
+	            User otherUser = teacher.getUser();
+
+	            // Exclude logged-in user
+	            if (otherUser.getId().equals(currentUser.getId())) {
+	                continue;
+	            }
+
+	            //  Get other user's LEARN skills
+	            List<UserSkill> theirLearnSkills =
+	                    userSkillRepository.findByUserAndSkillType(
+	                            otherUser, SkillType.LEARN);
+
+	            //  Check reciprocal matching
+	            for (UserSkill myTeach : myTeachSkills) {
+
+	                for (UserSkill theirLearn : theirLearnSkills) {
+
+	                    if (myTeach.getSkill().getId()
+	                            .equals(theirLearn.getSkill().getId())) {
+
+	                        matches.add(new SkillMatchResponse(
+	                                otherUser.getId(),
+	                                otherUser.getName(),
+	                                otherUser.getEmail(),
+	                                otherUser.getBio(),
+	                                otherUser.getLocation(),
+	                                skillToLearn.getSkillName(),
+	                                myTeach.getSkill().getSkillName()
+	                        ));
+	                    }
+	                }
+	            }
+	        }
+	    }
+
+	    return matches;
 	}
 }
 
