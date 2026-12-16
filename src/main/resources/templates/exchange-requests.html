@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Exchange Requests')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: navbar('exchange-requests')}"></nav>
+
+    <div class="ss-wrapper">
+        <th:block th:replace="~{fragments/layout :: sidebar('exchange-requests')}"></th:block>
+
+        <main class="ss-main">
+            <div class="container-fluid">
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+                    <div>
+                        <h1 class="h4 fw-bold mb-1">Exchange Requests</h1>
+                        <p class="text-muted small mb-0">Track and respond to peer skill exchange requests</p>
+                    </div>
+                    <a th:href="@{/matches}" class="btn btn-primary btn-sm">
+                        <i class="bi bi-people me-1"></i>Find More Matches
+                    </a>
+                </div>
+
+                <div id="requestsAlert"></div>
+
+                <!-- Navigation Tabs -->
+                <ul class="nav nav-pills mb-3 gap-2" id="requestsTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="tab-received" data-bs-toggle="pill"
+                                data-bs-target="#pane-received" type="button" role="tab">
+                            Received Requests <span class="badge bg-light text-primary ms-1" id="countReceived">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab-sent" data-bs-toggle="pill"
+                                data-bs-target="#pane-sent" type="button" role="tab">
+                            Sent Requests <span class="badge bg-light text-primary ms-1" id="countSent">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab-pending" data-bs-toggle="pill"
+                                data-bs-target="#pane-pending" type="button" role="tab">
+                            Pending Requests <span class="badge bg-light text-primary ms-1" id="countPending">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab-accepted" data-bs-toggle="pill"
+                                data-bs-target="#pane-accepted" type="button" role="tab">
+                            Accepted Requests <span class="badge bg-light text-primary ms-1" id="countAccepted">0</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab-rejected" data-bs-toggle="pill"
+                                data-bs-target="#pane-rejected" type="button" role="tab">
+                            Rejected Requests <span class="badge bg-light text-primary ms-1" id="countRejected">0</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content ss-card">
+                    <div class="tab-pane fade show active" id="pane-received" role="tabpanel">
+                        <div id="receivedTableContainer"></div>
+                    </div>
+                    <div class="tab-pane fade" id="pane-sent" role="tabpanel">
+                        <div id="sentTableContainer"></div>
+                    </div>
+                    <div class="tab-pane fade" id="pane-pending" role="tabpanel">
+                        <div id="pendingTableContainer"></div>
+                    </div>
+                    <div class="tab-pane fade" id="pane-accepted" role="tabpanel">
+                        <div id="acceptedTableContainer"></div>
+                    </div>
+                    <div class="tab-pane fade" id="pane-rejected" role="tabpanel">
+                        <div id="rejectedTableContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+    <script th:src="@{/js/exchange-requests.js}"></script>
+</body>
+</html>
+

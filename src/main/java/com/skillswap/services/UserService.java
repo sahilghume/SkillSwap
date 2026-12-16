@@ -57,7 +57,7 @@ public class UserService {
     	String token = jwtService.generateToken(existingUser.getEmail());
     	
     	return Map.of("message","Login successful",
-    			"toker",token);
+    			"token",token);
     }
     
     

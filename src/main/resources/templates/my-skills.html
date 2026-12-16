@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('My Skills')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: navbar('my-skills')}"></nav>
+
+    <div class="ss-wrapper">
+        <th:block th:replace="~{fragments/layout :: sidebar('my-skills')}"></th:block>
+
+        <main class="ss-main">
+            <div class="container-fluid">
+                <div class="mb-4">
+                    <h1 class="h4 fw-bold mb-1">My Skills</h1>
+                    <p class="text-muted small mb-0">Manage the skills you can teach and the skills you want to learn</p>
+                </div>
+
+                <div id="mySkillsAlert"></div>
+
+                <!-- Add Skill to Profile Card -->
+                <div class="ss-card mb-4">
+                    <div class="ss-card-header">
+                        <h2 class="h6 fw-bold mb-0"><i class="bi bi-plus-circle text-primary me-2"></i>Add Skill to My Profile</h2>
+                    </div>
+                    <div class="p-4">
+                        <form id="addUserSkillForm" class="row g-3 align-items-end" novalidate>
+                            <div class="col-12 col-md-5">
+                                <label for="catalogSkillSelect" class="form-label fw-medium">
+                                    Skill <span class="text-danger">*</span>
+                                </label>
+                                <select id="catalogSkillSelect" class="form-select" required>
+                                    <option value="">Loading skills...</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-md-3">
+                                <label for="skillTypeSelect" class="form-label fw-medium">
+                                    Skill Type <span class="text-danger">*</span>
+                                </label>
+                                <select id="skillTypeSelect" class="form-select" required>
+                                    <option value="TEACH">TEACH</option>
+                                    <option value="LEARN">LEARN</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-md-2" id="proficiencyFieldWrapper">
+                                <label for="proficiencySelect" class="form-label fw-medium">
+                                    Proficiency (1-5) <span class="text-danger">*</span>
+                                </label>
+                                <select id="proficiencySelect" class="form-select" required>
+                                    <option value="1">1 - Beginner</option>
+                                    <option value="2">2 - Elementary</option>
+                                    <option value="3" selected>3 - Intermediate</option>
+                                    <option value="4">4 - Advanced</option>
+                                    <option value="5">5 - Expert</option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-md-2 d-grid">
+                                <button type="submit" id="addUserSkillBtn" class="btn btn-primary">
+                                    <i class="bi bi-plus-lg me-1"></i>Add
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- User's Skills List -->
+                <div class="ss-card">
+                    <div class="ss-card-header d-flex justify-content-between align-items-center">
+                        <h2 class="h6 fw-bold mb-0">My Added Skills (<span id="mySkillsTotalCount">0</span>)</h2>
+                        <a th:href="@{/matches}" class="btn btn-outline-primary btn-sm">
+                            <i class="bi bi-people me-1"></i>Find Matches
+                        </a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Skill Name</th>
+                                    <th style="width: 140px;">Type</th>
+                                    <th style="width: 240px;">Proficiency Level</th>
+                                    <th style="width: 260px;" class="text-end">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mySkillsTableBody">
+                                <tr>
+                                    <td colspan="4" class="text-center py-4 text-muted">Loading your skills...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+    <script th:src="@{/js/my-skills.js}"></script>
+</body>
+</html>
+
