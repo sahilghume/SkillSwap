@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Profile')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: navbar('profile')}"></nav>
+
+    <div class="ss-wrapper">
+        <th:block th:replace="~{fragments/layout :: sidebar('profile')}"></th:block>
+
+        <main class="ss-main">
+            <div class="container-fluid">
+                <div class="mb-4">
+                    <h1 class="h4 fw-bold mb-1">My Profile</h1>
+                    <p class="text-muted small mb-0">View and update your personal details</p>
+                </div>
+
+                <div id="profileAlert"></div>
+
+                <div class="row g-4">
+                    <!-- Profile Summary Card -->
+                    <div class="col-12 col-lg-4">
+                        <div class="ss-card p-4 h-100">
+                            <div class="text-center mb-3">
+                                <div class="ss-brand-badge mb-2" style="width: 64px; height: 64px; font-size: 1.8rem;">
+                                    <i class="bi bi-person-fill"></i>
+                                </div>
+                                <h2 class="h5 fw-bold mb-1" id="summaryName">Loading...</h2>
+                                <p class="text-muted small mb-0" id="summaryEmail">-</p>
+                            </div>
+                            <hr>
+                            <div class="small">
+                                <div class="mb-2">
+                                    <span class="text-muted d-block">Location</span>
+                                    <span class="fw-medium" id="summaryLocation">Not specified</span>
+                                </div>
+                                <div class="mb-2">
+                                    <span class="text-muted d-block">Bio</span>
+                                    <span id="summaryBio">No bio added yet.</span>
+                                </div>
+                                <div>
+                                    <span class="text-muted d-block">Member Since</span>
+                                    <span class="fw-medium" id="summaryCreatedAt">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Edit Profile Form -->
+                    <div class="col-12 col-lg-8">
+                        <div class="ss-card">
+                            <div class="ss-card-header">
+                                <h2 class="h6 fw-bold mb-0">Update Profile Information</h2>
+                            </div>
+                            <div class="p-4">
+                                <form id="profileForm" novalidate>
+                                    <div class="mb-3">
+                                        <label for="profileName" class="form-label fw-medium">
+                                            Full Name <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text" class="form-control" id="profileName"
+                                               maxlength="100" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="profileEmail" class="form-label fw-medium">Email Address</label>
+                                        <input type="email" class="form-control bg-light" id="profileEmail" readonly disabled>
+                                        <div class="form-text">Email cannot be changed from profile settings.</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="profileLocation" class="form-label fw-medium">Location</label>
+                                        <input type="text" class="form-control" id="profileLocation"
+                                               placeholder="e.g., Pune, India" maxlength="100">
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="profileBio" class="form-label fw-medium">Bio</label>
+                                        <textarea class="form-control" id="profileBio" rows="4"
+                                                  placeholder="Write a short bio about yourself" maxlength="500"></textarea>
+                                    </div>
+
+                                    <button type="submit" id="saveProfileBtn" class="btn btn-primary">
+                                        <i class="bi bi-check-lg me-1"></i>Save Changes
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+    <script th:src="@{/js/profile.js}"></script>
+</body>
+</html>
+

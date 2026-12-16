@@ -111,6 +111,15 @@ public class FeedbackService {
                 .map(this::convertToDTO)
                 .toList();
     }
+
+    @Transactional(readOnly = true)
+    public List<FeedbackDTO> getSubmittedFeedback(User reviewer) {
+
+        return feedbackRepository.findByReviewer(reviewer)
+                .stream()
+                .map(this::convertToDTO)
+                .toList();
+    }
     
     
     @Transactional(readOnly = true)

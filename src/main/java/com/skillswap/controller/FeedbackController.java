@@ -43,6 +43,22 @@ public class FeedbackController {
     }
     
     
+    @GetMapping("/submitted")
+    public ResponseEntity<List<FeedbackDTO>> getSubmittedFeedback(
+            Authentication authentication) {
+
+        String email = authentication.getName();
+
+        User reviewer = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("User not found"));
+
+        List<FeedbackDTO> feedback =
+                feedbackService.getSubmittedFeedback(reviewer);
+
+        return ResponseEntity.ok(feedback);
+    }
+
     @GetMapping("/user/{userId}")
     public ResponseEntity<List<FeedbackDTO>> getReceivedFeedback(
             @PathVariable Long userId) {

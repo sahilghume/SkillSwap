@@ -40,6 +40,25 @@ public class SecurityConfig {
 	            .requestMatchers("/api/users/register", 
 	            		"/api/users/login",
 	            		"/api/users/logout").permitAll()
+	            .requestMatchers(
+	            	    "/",
+	            	    "/login",
+	            	    "/register",
+	            	    "/dashboard",
+	            	    "/skills",
+	            	    "/my-skills",
+	            	    "/matches",
+	            	    "/exchange-requests",
+	            	    "/feedback",
+	            	    "/profile",
+	            	    "/css/**",
+	            	    "/js/**",
+	            	    "/images/**",
+	            	    "/favicon.ico",
+	            	    "/error",
+	            	    "/api/users/login",
+	            	    "/api/users/register"
+	            	).permitAll()
 	            // Any remaining request needs only authentication
 	            .anyRequest().authenticated()
 	        )

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Feedback')}"></head>
+<body>
+    <nav th:replace="~{fragments/layout :: navbar('feedback')}"></nav>
+
+    <div class="ss-wrapper">
+        <th:block th:replace="~{fragments/layout :: sidebar('feedback')}"></th:block>
+
+        <main class="ss-main">
+            <div class="container-fluid">
+                <div class="mb-4">
+                    <h1 class="h4 fw-bold mb-1">Feedback &amp; Ratings</h1>
+                    <p class="text-muted small mb-0">View feedback received from peers and submit feedback for accepted exchanges</p>
+                </div>
+
+                <div id="feedbackAlert"></div>
+
+                <div class="row g-4">
+                    <!-- Average Rating & Submit Feedback -->
+                    <div class="col-12 col-lg-5">
+                        <div class="ss-card p-4 mb-4 text-center">
+                            <div class="text-muted small text-uppercase fw-semibold mb-1">Average Rating</div>
+                            <div class="display-5 fw-bold text-primary mb-2" id="avgRatingDisplay">0.0 / 5.0</div>
+                            <div id="avgRatingStars" class="fs-5 mb-2"></div>
+                            <div class="small text-muted" id="totalFeedbackCount">0 reviews received</div>
+                        </div>
+
+                        <div class="ss-card">
+                            <div class="ss-card-header">
+                                <h2 class="h6 fw-bold mb-0"><i class="bi bi-chat-square-text text-primary me-2"></i>Submit Feedback</h2>
+                            </div>
+                            <div class="p-4">
+                                <form id="submitFeedbackForm" novalidate>
+                                    <div class="mb-3">
+                                        <label for="exchangeRequestSelect" class="form-label fw-medium">
+                                            Accepted Exchange Request <span class="text-danger">*</span>
+                                        </label>
+                                        <select id="exchangeRequestSelect" class="form-select" required>
+                                            <option value="">Loading accepted requests...</option>
+                                        </select>
+                                        <div class="form-text">Feedback can only be submitted for accepted exchange requests.</div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="feedbackRating" class="form-label fw-medium">
+                                            Rating (1 to 5) <span class="text-danger">*</span>
+                                        </label>
+                                        <select id="feedbackRating" class="form-select" required>
+                                            <option value="">Select rating...</option>
+                                            <option value="5">5 - Excellent</option>
+                                            <option value="4">4 - Good</option>
+                                            <option value="3">3 - Average</option>
+                                            <option value="2">2 - Fair</option>
+                                            <option value="1">1 - Poor</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-4">
+                                        <label for="feedbackComment" class="form-label fw-medium">Comment</label>
+                                        <textarea id="feedbackComment" class="form-control" rows="3"
+                                                  placeholder="Share your experience with this skill exchange..." maxlength="1000"></textarea>
+                                    </div>
+
+                                    <div class="d-grid">
+                                        <button type="submit" id="submitFeedbackBtn" class="btn btn-primary">
+                                            <i class="bi bi-send me-1"></i>Submit Feedback
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Lists -->
+                    <div class="col-12 col-lg-7">
+                        <div class="ss-card mb-4">
+                            <div class="ss-card-header d-flex justify-content-between align-items-center">
+                                <h2 class="h6 fw-bold mb-0">Feedback Received (About You)</h2>
+                                <span class="badge bg-primary-subtle text-primary" id="receivedCountBadge">0</span>
+                            </div>
+                            <div class="p-4" id="receivedFeedbackList">
+                                <div class="text-center text-muted py-4">Loading feedback...</div>
+                            </div>
+                        </div>
+
+                        <div class="ss-card">
+                            <div class="ss-card-header d-flex justify-content-between align-items-center">
+                                <h2 class="h6 fw-bold mb-0">Feedback You Submitted (To Peers)</h2>
+                                <span class="badge bg-primary-subtle text-primary" id="submittedCountBadge">0</span>
+                            </div>
+                            <div class="p-4" id="submittedFeedbackList">
+                                <div class="text-center text-muted py-4">Loading submitted feedback...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+    <script th:src="@{/js/feedback.js}"></script>
+</body>
+</html>
+
