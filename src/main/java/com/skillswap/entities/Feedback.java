@@ -14,10 +14,10 @@ import java.time.LocalDateTime;
 @Table(
     name = "feedback",
     uniqueConstraints = {
-        @UniqueConstraint(
-            name = "uk_session_reviewer",
-            columnNames = {"session_id", "reviewer_id"}
-        )
+    		@UniqueConstraint(
+    			    name = "uk_exchange_reviewer",
+    			    columnNames = {"exchange_request_id", "reviewer_id"}
+    			)
     }
 )
 @Getter
@@ -29,11 +29,10 @@ public class Feedback {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Learning session being reviewed
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "session_id", nullable = false)
-    private LearningSession session;
-
+    @JoinColumn(name = "exchange_request_id", nullable = false)
+    private ExchangeRequest exchangeRequest;
+    
     // User giving the feedback
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "reviewer_id", nullable = false)
