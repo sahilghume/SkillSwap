@@ -2,10 +2,13 @@ package com.skillswap.controller;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import com.skillswap.coustom.exception.ResourceNotFoundException;
+import com.skillswap.dto.ExchangeRequestCreateDTO;
 import com.skillswap.dto.ExchangeRequestDTO;
 import com.skillswap.entities.ExchangeRequest;
 import com.skillswap.entities.User;
@@ -13,6 +16,7 @@ import com.skillswap.entities.RequestStatus;
 import com.skillswap.repositories.UserRepository;
 import com.skillswap.services.ExchangeRequestService;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 @RestController
@@ -24,23 +28,21 @@ public class ExchangeRequestController {
     private final UserRepository userRepository;
 
     
-    @PostMapping
+    @PostMapping("/send")
     public ResponseEntity<ExchangeRequestDTO> sendRequest(
-            @RequestBody ExchangeRequest request,
+            @Valid @RequestBody ExchangeRequestCreateDTO dto,
             Authentication authentication) {
 
         String email = authentication.getName();
 
         User sender = userRepository.findByEmail(email)
                 .orElseThrow(() ->
-                        new RuntimeException("User not found"));
+                    new ResourceNotFoundException("User not found"));
 
-        request.setSender(sender);
+        ExchangeRequestDTO response =
+                exchangeRequestService.sendRequest(dto, sender);
 
-        ExchangeRequestDTO savedRequest =
-                exchangeRequestService.sendRequest(request);
-
-        return ResponseEntity.status(201).body(savedRequest);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
     
     

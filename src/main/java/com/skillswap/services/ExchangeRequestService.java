@@ -2,14 +2,22 @@
 package com.skillswap.services;
 
 import java.util.List;
+
+import com.skillswap.coustom.exception.ResourceNotFoundException;
+import com.skillswap.dto.ExchangeRequestCreateDTO;
 import com.skillswap.dto.ExchangeRequestDTO;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.skillswap.entities.ExchangeRequest;
 import com.skillswap.entities.RequestStatus;
+import com.skillswap.entities.Skill;
+import com.skillswap.entities.SkillType;
 import com.skillswap.entities.User;
 import com.skillswap.repositories.ExchangeRequestRepository;
+import com.skillswap.repositories.SkillRepository;
+import com.skillswap.repositories.UserRepository;
+import com.skillswap.repositories.UserSkillRepository;
 
 import lombok.RequiredArgsConstructor;
 
@@ -19,28 +27,85 @@ import lombok.RequiredArgsConstructor;
 public class ExchangeRequestService {
 
     private final ExchangeRequestRepository exchangeRequestRepository;
+    private final UserRepository userRepository;
+    private final SkillRepository skillRepository;
+    private final UserSkillRepository userSkillRepository;
     
-    @Transactional
-    public ExchangeRequestDTO sendRequest(ExchangeRequest request) {
 
-        boolean exists = requestAlreadyExists(
-                request.getSender(),
-                request.getReceiver(),
-                RequestStatus.PENDING
-        );
+@Transactional
+public ExchangeRequestDTO sendRequest(
+        ExchangeRequestCreateDTO dto,
+        User sender) {
 
-        if (exists) {
-            throw new RuntimeException(
-                    "A pending request already exists between these users");
-        }
+    // 1. Find receiver
+    User receiver = userRepository.findById(dto.getReceiverId())
+            .orElseThrow(() ->
+                new ResourceNotFoundException("Receiver not found"));
 
-        request.setStatus(RequestStatus.PENDING);
-
-        ExchangeRequest savedRequest =
-                exchangeRequestRepository.save(request);
-
-        return convertToDTO(savedRequest);
+    // 2. Prevent sending request to yourself
+    if (sender.getId().equals(receiver.getId())) {
+        throw new IllegalArgumentException(
+                "You cannot send an exchange request to yourself");
     }
+
+    // 3. Find offered skill
+    Skill offeredSkill = skillRepository
+            .findById(dto.getOfferedSkillId())
+            .orElseThrow(() ->
+                new ResourceNotFoundException("Offered skill not found"));
+
+    // 4. Find requested skill
+    Skill requestedSkill = skillRepository
+            .findById(dto.getRequestedSkillId())
+            .orElseThrow(() ->
+                new ResourceNotFoundException("Requested skill not found"));
+
+    // 5. Check whether sender teaches the offered skill
+    boolean senderCanTeach = userSkillRepository
+            .existsByUserAndSkillAndSkillType(
+                    sender, offeredSkill, SkillType.TEACH);
+
+    if (!senderCanTeach) {
+        throw new IllegalArgumentException(
+                "You must teach the skill you are offering");
+    }
+
+    // 6. Check whether receiver teaches the requested skill
+    boolean receiverCanTeach = userSkillRepository
+            .existsByUserAndSkillAndSkillType(
+                    receiver, requestedSkill, SkillType.TEACH);
+
+    if (!receiverCanTeach) {
+        throw new IllegalArgumentException(
+                "Receiver does not teach the requested skill");
+    }
+
+    // 7. Prevent duplicate pending requests
+    boolean exists = requestAlreadyExists(
+            sender, receiver, RequestStatus.PENDING);
+
+    if (exists) {
+        throw new IllegalArgumentException(
+                "A pending request already exists between these users");
+    }
+
+    // 8. Create ExchangeRequest entity
+    ExchangeRequest request = new ExchangeRequest();
+
+    request.setSender(sender);
+    request.setReceiver(receiver);
+    request.setOfferedSkill(offeredSkill);
+    request.setRequestedSkill(requestedSkill);
+    request.setStatus(RequestStatus.PENDING);
+
+    // 9. Save request
+    ExchangeRequest savedRequest =
+            exchangeRequestRepository.save(request);
+
+    // 10. Convert entity into response DTO
+    return convertToDTO(savedRequest);
+}
+
     
     @Transactional(readOnly = true)
     public List<ExchangeRequestDTO> getSentRequests(User sender) {
